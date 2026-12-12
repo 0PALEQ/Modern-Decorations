@@ -24,11 +24,6 @@ public final class LightSwitch {
         return new ResourceLocation("mdm", path);
     }
 
-    public static void registerSounds() {
-        Registry.register(Registry.SOUND_EVENT, id("light_on"), ON);
-        Registry.register(Registry.SOUND_EVENT, id("light_off"), OFF);
-    }
-
     public static InteractionResult use(BlockState state, Level level, BlockPos pos, Player player) {
         if (!state.hasProperty(LIT) || !Registry.BLOCK.getKey(state.getBlock()).getNamespace().equals("mdm")) {
             return InteractionResult.PASS;

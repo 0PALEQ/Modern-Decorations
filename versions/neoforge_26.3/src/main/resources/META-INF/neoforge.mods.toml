@@ -1,0 +1,38 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mixins]]
+config="mdm.mixins.json"
+
+[[mods]]
+modId="mdm"
+version="${version}"
+displayName="Modern Decorations Mod"
+displayURL="https://cookiecraftmods.com/"
+iconFile="logo.png"
+authors="opaleq"
+description='''
+Adds modern decorative furniture, functional storage, refrigerators and ovens.
+'''
+
+[[dependencies.mdm]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mdm]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mdm]]
+modId="eqlib"
+type="required"
+versionRange="[${eqlib_version},2.0.0)"
+ordering="AFTER"
+side="BOTH"

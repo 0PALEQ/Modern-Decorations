@@ -1,5 +1,4 @@
 package com.cookiecraftmods.mdm.mixin;
-import com.cookiecraftmods.eqlib.placement.PrecisePlacement;
 
 import com.cookiecraftmods.mdm.block.RunningSinkBlock;
 import net.minecraft.client.world.ClientWorld;

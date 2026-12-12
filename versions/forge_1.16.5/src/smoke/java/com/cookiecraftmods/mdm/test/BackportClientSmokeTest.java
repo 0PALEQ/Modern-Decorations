@@ -1,5 +1,4 @@
 package com.cookiecraftmods.mdm.test;
-import com.cookiecraftmods.eqlib.block.FurniturePartBlock;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

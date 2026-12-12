@@ -2,6 +2,8 @@ plugins {
     id 'net.neoforged.moddev.legacyforge' version '2.0.141'
 }
 
+apply from: rootProject.file('../../shared/gradle/mod-metadata.gradle')
+
 version = project.mod_version
 group = project.maven_group
 

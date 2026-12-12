@@ -1,0 +1,10 @@
+// the version wrappers run independent builds, so load the repository defaults here
+def sharedProperties = layout.projectDirectory.file('../../gradle.properties')
+def defaults = new Properties()
+defaults.load(new StringReader(providers.fileContents(sharedProperties).asText.get()))
+
+['mod_id', 'mod_version', 'maven_group', 'archives_base_name', 'eqlib_version'].each { name ->
+    if (defaults.containsKey(name) && !project.hasProperty(name)) {
+        project.ext.set(name, defaults.getProperty(name))
+    }
+}

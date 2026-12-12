@@ -6,12 +6,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import net.minecraft.world.level.block.SoundType;
 
 public class DocumentFoldersBlock extends HorizontalFurnitureBlock {
 
 	public DocumentFoldersBlock() {
-		super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(SoundType.SCAFFOLDING).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false).ignitedByLava());
+		super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(FurnitureSounds.SCAFFOLDING).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false).ignitedByLava());
 	}
 
 	// Model outer bounds, cached for each supported orientation.

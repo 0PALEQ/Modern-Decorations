@@ -1,6 +1,5 @@
 package com.cookiecraftmods.mdm.block;
 
-import net.minecraft.state.properties.NoteBlockInstrument;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.SoundType;
 

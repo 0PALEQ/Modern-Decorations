@@ -3,7 +3,6 @@ package com.cookiecraftmods.mdm.block;
 import net.minecraft.util.math.shapes.VoxelShape;
 import net.minecraft.util.math.shapes.VoxelShapes;
 import net.minecraft.util.math.shapes.ISelectionContext;
-import net.minecraft.state.properties.NoteBlockInstrument;
 import net.minecraft.state.EnumProperty;
 import net.minecraft.state.DirectionProperty;
 import net.minecraft.state.properties.AttachFace;

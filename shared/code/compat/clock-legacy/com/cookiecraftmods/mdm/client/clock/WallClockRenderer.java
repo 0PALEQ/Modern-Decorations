@@ -2,7 +2,6 @@ package com.cookiecraftmods.mdm.client.clock;
 
 import com.cookiecraftmods.eqlib.core.clock.ClockTime;
 import com.cookiecraftmods.eqlib.core.clock.ClockHandMesh;
-import com.cookiecraftmods.eqlib.placement.PrecisePlacement;
 
 import com.cookiecraftmods.mdm.block.HorizontalFurnitureBlock;
 import com.cookiecraftmods.mdm.block.WoodenWallClockBlock;

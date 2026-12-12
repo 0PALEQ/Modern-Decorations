@@ -7,9 +7,6 @@ import com.cookiecraftmods.mdm.registry.RegistryProperties;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import com.cookiecraftmods.mdm.block.*;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.function.Supplier;
 
 public class MdmModBlocks {
@@ -30,7 +27,6 @@ public class MdmModBlocks {
             });
     }
 
-    private static final List<ModRegistryEntry<Block>> ENTRIES = new ArrayList<>();
     public static final ModRegistryEntry<Block> BLACK_MODERN_FRIDGE_1;
     public static final ModRegistryEntry<Block> FURNITURE_PART;
     public static final ModRegistryEntry<Block> LEAFLESS_BAMBOO_DECORATION_1;
@@ -752,13 +748,7 @@ public class MdmModBlocks {
     }
 
     private static ModRegistryEntry<Block> register(String name, Supplier<? extends Block> factory) {
-        ModRegistryEntry<Block> entry = ModRegistryEntry.register(BuiltInRegistries.BLOCK, name, () -> RegistryProperties.withBlockKey(name, factory::get));
-        ENTRIES.add(entry);
-        return entry;
-    }
-
-    public static List<ModRegistryEntry<Block>> entries() {
-        return Collections.unmodifiableList(ENTRIES);
+        return ModRegistryEntry.register(BuiltInRegistries.BLOCK, name, () -> RegistryProperties.withBlockKey(name, factory::get));
     }
 
     public static void init() {

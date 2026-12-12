@@ -8,7 +8,6 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;
-import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.state.BooleanProperty;
@@ -22,11 +21,6 @@ public final class LightSwitch {
 
     private static ResourceLocation id(String path) {
         return new ResourceLocation("mdm", path);
-    }
-
-    public static void registerSounds() {
-        Registry.register(Registry.SOUND_EVENT, id("light_on"), ON);
-        Registry.register(Registry.SOUND_EVENT, id("light_off"), OFF);
     }
 
     public static ActionResultType use(BlockState state, World level, BlockPos pos, PlayerEntity player) {

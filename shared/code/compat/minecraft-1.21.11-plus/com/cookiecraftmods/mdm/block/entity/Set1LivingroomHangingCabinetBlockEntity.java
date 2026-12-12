@@ -1,19 +1,15 @@
 package com.cookiecraftmods.mdm.block.entity;
 
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.ContainerHelper;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.chat.Component;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
@@ -24,7 +20,7 @@ import java.util.stream.IntStream;
 import net.minecraft.world.inventory.ChestMenu;
 import com.cookiecraftmods.mdm.init.MdmModBlockEntities;
 
-public class Set1LivingroomHangingCabinetBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
+public class Set1LivingroomHangingCabinetBlockEntity extends FurnitureContainerBlockEntity implements WorldlyContainer {
 	private NonNullList<ItemStack> stacks = NonNullList.withSize(27, ItemStack.EMPTY);
 
 	public Set1LivingroomHangingCabinetBlockEntity(BlockPos position, BlockState state) {
@@ -45,16 +41,6 @@ public class Set1LivingroomHangingCabinetBlockEntity extends RandomizableContain
 		if (!this.trySaveLootTable(output)) {
 			ContainerHelper.saveAllItems(output, this.stacks);
 		}
-	}
-
-	@Override
-	public ClientboundBlockEntityDataPacket getUpdatePacket() {
-		return ClientboundBlockEntityDataPacket.create(this);
-	}
-
-	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider lookupProvider) {
-		return this.saveWithFullMetadata(lookupProvider);
 	}
 
 	@Override

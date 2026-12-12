@@ -19,7 +19,6 @@ import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.math.BlockPos;
 import com.cookiecraftmods.mdm.block.entity.OfficeSet1Desk1MiddleBlockEntity;
 
-import net.minecraft.state.properties.NoteBlockInstrument;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.SoundType;
 

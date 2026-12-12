@@ -15,7 +15,6 @@ import com.cookiecraftmods.mdm.block.entity.OfficeCabinet3BlockEntity;
 
 import net.minecraft.util.math.shapes.VoxelShape;
 import net.minecraft.util.math.shapes.ISelectionContext;
-import net.minecraft.state.properties.NoteBlockInstrument;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.SoundType;

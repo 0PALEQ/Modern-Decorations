@@ -1,5 +1,4 @@
 package com.cookiecraftmods.mdm.init;
-import com.cookiecraftmods.eqlib.placement.PrecisePlacement;
 
 import com.cookiecraftmods.mdm.registry.ModRegistryEntry;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;

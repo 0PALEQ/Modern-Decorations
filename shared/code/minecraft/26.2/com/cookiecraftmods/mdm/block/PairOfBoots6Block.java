@@ -3,7 +3,6 @@ package com.cookiecraftmods.mdm.block;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.core.BlockPos;
 
@@ -13,7 +12,7 @@ public class PairOfBoots6Block extends TransparentHorizontalFurnitureBlock {
 	private final Function<BlockState, VoxelShape> shapes = this.makeShapes();
 
 	public PairOfBoots6Block() {
-		super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(SoundType.WOOL).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+		super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(FurnitureSounds.WOOL).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 	}
 
 	private Function<BlockState, VoxelShape> makeShapes() {

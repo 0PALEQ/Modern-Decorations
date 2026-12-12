@@ -1,5 +1,4 @@
 package com.cookiecraftmods.mdm;
-import com.cookiecraftmods.eqlib.placement.PrecisePlacement;
 
 import com.cookiecraftmods.mdm.init.MdmModBlockEntities;
 import com.cookiecraftmods.mdm.init.MdmModBlocks;

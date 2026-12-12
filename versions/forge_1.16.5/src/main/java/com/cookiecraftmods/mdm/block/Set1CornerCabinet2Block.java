@@ -2,7 +2,6 @@ package com.cookiecraftmods.mdm.block;
 
 
 import net.minecraft.util.math.BlockRayTraceResult;
-import net.minecraft.state.properties.NoteBlockInstrument;
 import net.minecraft.state.DirectionProperty;
 import net.minecraft.state.StateContainer;
 import net.minecraft.block.BlockState;

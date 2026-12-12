@@ -3,6 +3,8 @@ plugins {
     id 'maven-publish'
 }
 
+apply from: rootProject.file('../../shared/gradle/mod-metadata.gradle')
+
 version = project.mod_version
 group = project.maven_group
 

@@ -1,5 +1,4 @@
 package com.cookiecraftmods.mdm.block;
-import net.minecraft.state.BooleanProperty;
 
 import net.minecraft.util.math.shapes.VoxelShape;
 import net.minecraft.util.math.shapes.ISelectionContext;

@@ -17,12 +17,11 @@ import net.minecraft.core.BlockPos;
 import com.cookiecraftmods.mdm.block.entity.OfficeSet1ShelfVar1TopBlockEntity;
 
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import net.minecraft.world.level.block.SoundType;
 
 public class OfficeSet1ShelfVar1TopBlock extends TransparentHorizontalFurnitureBlock implements EntityBlock {
 
 	public OfficeSet1ShelfVar1TopBlock() {
-		super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(SoundType.WOOD).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false).instrument(NoteBlockInstrument.BASEDRUM));
+		super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(FurnitureSounds.WOOD).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false).instrument(NoteBlockInstrument.BASEDRUM));
 	}
 
 	@Override

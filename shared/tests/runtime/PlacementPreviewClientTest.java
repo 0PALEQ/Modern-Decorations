@@ -2,7 +2,6 @@ import com.cookiecraftmods.eqlib.client.placement.PlacementPreview;
 import com.cookiecraftmods.eqlib.block.FurnitureFootprint;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;

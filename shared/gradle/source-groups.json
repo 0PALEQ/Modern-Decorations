@@ -2,7 +2,10 @@
   "groups": [
     {
       "name": "single-bed-26.2",
-      "versions": ["fabric_26.2", "neoforge_26.2"],
+      "versions": [
+        "fabric_26.2",
+        "neoforge_26.2"
+      ],
       "roots": {
         "java": "shared/code/compat/single-bed-26.2"
       }
@@ -44,12 +47,15 @@
         "fabric_26.1.2",
         "fabric_26.2",
         "fabric_26.3",
+        "fabric_26.4",
         "forge_1.19.2",
         "forge_1.20.1",
         "neoforge_1.21.1",
         "neoforge_1.21.11",
         "neoforge_26.1.2",
-        "neoforge_26.2"
+        "neoforge_26.2",
+        "neoforge_26.3",
+        "neoforge_26.4"
       ],
       "roots": {
         "resources": "shared/resources/compat/curtain-states-standard"
@@ -98,10 +104,13 @@
         "fabric_26.1.2",
         "fabric_26.2",
         "fabric_26.3",
+        "fabric_26.4",
         "neoforge_1.21.1",
         "neoforge_1.21.11",
         "neoforge_26.1.2",
-        "neoforge_26.2"
+        "neoforge_26.2",
+        "neoforge_26.3",
+        "neoforge_26.4"
       ],
       "roots": {
         "resources": "shared/resources/compat/loot-and-tags-1.21.1-plus"
@@ -115,9 +124,12 @@
         "fabric_26.1.2",
         "fabric_26.2",
         "fabric_26.3",
+        "fabric_26.4",
         "neoforge_1.21.11",
         "neoforge_26.1.2",
-        "neoforge_26.2"
+        "neoforge_26.2",
+        "neoforge_26.3",
+        "neoforge_26.4"
       ],
       "roots": {
         "java": "shared/code/compat/creative-tabs-and-item-models-modern",
@@ -132,8 +144,11 @@
         "fabric_26.1.2",
         "fabric_26.2",
         "fabric_26.3",
+        "fabric_26.4",
         "neoforge_26.1.2",
-        "neoforge_26.2"
+        "neoforge_26.2",
+        "neoforge_26.3",
+        "neoforge_26.4"
       ],
       "roots": {
         "resources": "shared/resources/compat/block-models-standard-rendering"
@@ -156,7 +171,8 @@
         "fabric_1.21.11",
         "fabric_26.1.2",
         "fabric_26.2",
-        "fabric_26.3"
+        "fabric_26.3",
+        "fabric_26.4"
       ],
       "roots": {
         "java": "shared/code/compat/fabric-registries-1.21.11-plus"
@@ -169,9 +185,12 @@
         "fabric_26.1.2",
         "fabric_26.2",
         "fabric_26.3",
+        "fabric_26.4",
         "neoforge_1.21.11",
         "neoforge_26.1.2",
-        "neoforge_26.2"
+        "neoforge_26.2",
+        "neoforge_26.3",
+        "neoforge_26.4"
       ],
       "roots": {
         "java": "shared/code/compat/minecraft-1.21.11-plus",
@@ -185,8 +204,11 @@
         "fabric_26.1.2",
         "fabric_26.2",
         "fabric_26.3",
+        "fabric_26.4",
         "neoforge_26.1.2",
-        "neoforge_26.2"
+        "neoforge_26.2",
+        "neoforge_26.3",
+        "neoforge_26.4"
       ],
       "roots": {
         "resources": "shared/resources/compat/curtain-models-modern"
@@ -197,7 +219,8 @@
       "versions": [
         "fabric_1.21.11",
         "fabric_26.2",
-        "fabric_26.3"
+        "fabric_26.3",
+        "fabric_26.4"
       ],
       "roots": {
         "java": "shared/code/compat/fabric-block-registry-shared"
@@ -219,8 +242,11 @@
         "fabric_26.1.2",
         "fabric_26.2",
         "fabric_26.3",
+        "fabric_26.4",
         "neoforge_26.1.2",
-        "neoforge_26.2"
+        "neoforge_26.2",
+        "neoforge_26.3",
+        "neoforge_26.4"
       ],
       "roots": {
         "resources": "shared/resources/compat/item-transforms-26-plus"
@@ -242,7 +268,10 @@
       "versions": [
         "fabric_26.2",
         "fabric_26.3",
-        "neoforge_26.2"
+        "fabric_26.4",
+        "neoforge_26.2",
+        "neoforge_26.3",
+        "neoforge_26.4"
       ],
       "roots": {
         "java": "shared/code/compat/minecraft-26.2-plus",
@@ -254,10 +283,116 @@
       "versions": [
         "neoforge_1.21.11",
         "neoforge_26.1.2",
-        "neoforge_26.2"
+        "neoforge_26.2",
+        "neoforge_26.3",
+        "neoforge_26.4"
       ],
       "roots": {
         "java": "shared/code/compat/neoforge-block-registry-modern"
+      }
+    },
+    {
+      "name": "single-bed-26.3-plus",
+      "versions": [
+        "fabric_26.3",
+        "fabric_26.4",
+        "neoforge_26.3",
+        "neoforge_26.4"
+      ],
+      "roots": {
+        "java": "shared/code/compat/single-bed-26.3-plus"
+      }
+    },
+    {
+      "name": "fabric-entrypoint-26.3-plus",
+      "versions": [
+        "fabric_26.3",
+        "fabric_26.4"
+      ],
+      "roots": {
+        "java": "shared/code/compat/fabric-entrypoint-26.3-plus"
+      }
+    },
+    {
+      "name": "neoforge-registries-26.2-plus",
+      "versions": [
+        "neoforge_26.2",
+        "neoforge_26.3",
+        "neoforge_26.4"
+      ],
+      "roots": {
+        "java": "shared/code/compat/neoforge-registries-26.2-plus"
+      }
+    },
+    {
+      "name": "neoforge-entrypoint-26.3-plus",
+      "versions": [
+        "neoforge_26.3",
+        "neoforge_26.4"
+      ],
+      "roots": {
+        "java": "shared/code/compat/neoforge-entrypoint-26.3-plus"
+      }
+    },
+    {
+      "name": "clock-neoforge-through-26.3",
+      "versions": [
+        "neoforge_26.2",
+        "neoforge_26.3"
+      ],
+      "roots": {
+        "java": "shared/code/compat/clock-neoforge-through-26.3"
+      }
+    },
+    {
+      "name": "pack-26.2-26.3",
+      "versions": [
+        "fabric_26.2",
+        "fabric_26.3",
+        "neoforge_26.2",
+        "neoforge_26.3"
+      ],
+      "roots": {
+        "resources": "shared/resources/compat/pack-26.2-26.3"
+      }
+    },
+    {
+      "name": "minecraft-26.4",
+      "versions": [
+        "fabric_26.4",
+        "neoforge_26.4"
+      ],
+      "roots": {
+        "java": "shared/code/compat/minecraft-26.4",
+        "resources": "shared/resources/compat/minecraft-26.4"
+      }
+    },
+    {
+      "name": "block-sounds-26.2-26.3",
+      "versions": [
+        "fabric_26.2",
+        "fabric_26.3",
+        "neoforge_26.2",
+        "neoforge_26.3"
+      ],
+      "roots": {
+        "java": "shared/code/compat/block-sounds-26.2-26.3"
+      }
+    },
+    {
+      "name": "container-through-26.3",
+      "versions": [
+        "fabric_1.21.11",
+        "fabric_26.1.2",
+        "fabric_26.2",
+        "fabric_26.3",
+        "neoforge_1.21.11",
+        "neoforge_26.1.2",
+        "neoforge_26.2",
+        "neoforge_26.3"
+      ],
+      "roots": {
+        "java": "shared/code/compat/container-through-26.3"
       }
     }
   ]

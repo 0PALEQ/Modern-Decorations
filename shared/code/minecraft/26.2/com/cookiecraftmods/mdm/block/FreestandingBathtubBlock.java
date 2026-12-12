@@ -2,7 +2,6 @@ package com.cookiecraftmods.mdm.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -14,7 +13,7 @@ public class FreestandingBathtubBlock extends HorizontalFurnitureBlock {
     private static final VoxelShape WEST_SHAPE = HorizontalFurnitureBlock.rotateShape(SOUTH_SHAPE);
 
     public FreestandingBathtubBlock() {
-        super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(SoundType.METAL).strength(1f, 10f)
+        super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(FurnitureSounds.METAL).strength(1f, 10f)
                 .noOcclusion().isRedstoneConductor((state, level, pos) -> false));
     }
 

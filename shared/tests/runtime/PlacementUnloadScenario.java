@@ -1,5 +1,4 @@
 package com.cookiecraftmods.mdm.tests;
-import com.cookiecraftmods.eqlib.placement.PrecisePlacement;
 
 import com.cookiecraftmods.eqlib.block.FurnitureFootprint;
 import com.cookiecraftmods.eqlib.placement.PlacementOffsetAccess;

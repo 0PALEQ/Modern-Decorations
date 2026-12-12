@@ -30,7 +30,7 @@ public class SteelShelfBlock extends FurnitureBlock implements SimpleWaterlogged
 	private final Function<BlockState, VoxelShape> shapes = this.makeShapes();
 
 	public SteelShelfBlock() {
-		super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(SoundType.METAL).pushReaction(FurnitureFootprint.IMMOVABLE).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false).instrument(NoteBlockInstrument.BASEDRUM));
+		super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(FurnitureSounds.METAL).pushReaction(FurnitureFootprint.IMMOVABLE).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false).instrument(NoteBlockInstrument.BASEDRUM));
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
 	}
 
@@ -73,7 +73,8 @@ public class SteelShelfBlock extends FurnitureBlock implements SimpleWaterlogged
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		boolean flag = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+		FluidState fluid = context.getLevel().getFluidState(context.getClickedPos());
+		boolean flag = fluid.getType() == Fluids.WATER && fluid.isSource();
 		return FurnitureFootprint.placement(super.getStateForPlacement(context).setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(WATERLOGGED, flag), context);
 	}
 
@@ -87,7 +88,7 @@ public class SteelShelfBlock extends FurnitureBlock implements SimpleWaterlogged
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.defaultFluidState() : super.getFluidState(state);
 	}
 
 	@Override

@@ -3,6 +3,8 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.141'
 }
 
+apply from: rootProject.file('../../shared/gradle/mod-metadata.gradle')
+
 version = project.mod_version
 base.archivesName = project.archives_base_name
 

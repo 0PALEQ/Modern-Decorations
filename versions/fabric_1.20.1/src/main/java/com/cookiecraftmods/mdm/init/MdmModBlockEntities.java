@@ -1,5 +1,4 @@
 package com.cookiecraftmods.mdm.init;
-import com.cookiecraftmods.eqlib.placement.PrecisePlacement;
 
 import com.cookiecraftmods.mdm.registry.RegistryEntry;
 import net.minecraft.core.registries.BuiltInRegistries;

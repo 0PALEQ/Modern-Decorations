@@ -7,8 +7,10 @@ plugins {
     id 'idea'
 }
 
+apply from: rootProject.file('../../shared/gradle/mod-metadata.gradle')
+
 version = project.mod_version
-group = project.mod_group_id
+group = project.findProperty('mod_group_id') ?: project.maven_group
 
 base {
     archivesName = project.archives_base_name

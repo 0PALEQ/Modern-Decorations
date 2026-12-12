@@ -1,7 +1,6 @@
 package com.cookiecraftmods.mdm.client.clock;
 
 import com.cookiecraftmods.eqlib.core.clock.ClockHandMesh;
-import net.minecraft.entity.Pose;
 
 import com.cookiecraftmods.mdm.block.entity.WallClockBlockEntity;
 import com.mojang.blaze3d.matrix.MatrixStack;

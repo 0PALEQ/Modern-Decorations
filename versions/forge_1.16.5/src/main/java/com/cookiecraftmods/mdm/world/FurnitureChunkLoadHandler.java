@@ -5,10 +5,6 @@ import com.cookiecraftmods.eqlib.block.FurniturePartBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.chunk.Chunk;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = "mdm")
 public final class FurnitureChunkLoadHandler {

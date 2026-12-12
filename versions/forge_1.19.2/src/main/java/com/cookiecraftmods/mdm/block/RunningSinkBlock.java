@@ -1,5 +1,4 @@
 package com.cookiecraftmods.mdm.block;
-import com.cookiecraftmods.eqlib.placement.PrecisePlacement;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;

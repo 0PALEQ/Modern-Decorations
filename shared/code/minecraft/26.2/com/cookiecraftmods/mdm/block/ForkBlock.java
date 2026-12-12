@@ -6,7 +6,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import net.minecraft.world.level.block.SoundType;
 
 public class ForkBlock extends TransparentHorizontalFurnitureBlock {
 	private static final VoxelShape NORTH_SHAPE = box(7.5, -0.006042, 4.76306, 8.5, 0.947384, 10.589469);
@@ -15,7 +14,7 @@ public class ForkBlock extends TransparentHorizontalFurnitureBlock {
 	private static final VoxelShape WEST_SHAPE = box(4.76306, -0.006042, 7.5, 10.589469, 0.947384, 8.5);
 
 	public ForkBlock() {
-		super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(SoundType.METAL).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+		super(com.cookiecraftmods.mdm.registry.RegistryProperties.block().sound(FurnitureSounds.METAL).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 	}
 
 	@Override

@@ -1,5 +1,4 @@
 package com.cookiecraftmods.mdm.mixin;
-import com.cookiecraftmods.eqlib.placement.PrecisePlacement;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;

@@ -5,8 +5,6 @@ import com.cookiecraftmods.mdm.init.MdmModTabs;
 import com.cookiecraftmods.mdm.client.clock.WallClockRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

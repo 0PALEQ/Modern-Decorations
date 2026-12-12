@@ -1,5 +1,4 @@
 package com.cookiecraftmods.mdm.init;
-import com.cookiecraftmods.eqlib.placement.PrecisePlacement;
 
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
