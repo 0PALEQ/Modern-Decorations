@@ -5,33 +5,19 @@ plugins {
 def eqlibDir = file(providers.gradleProperty('eqlibDir')
         .orElse(providers.environmentVariable('EQLIB_DIR'))
         .getOrElse('../../opaleqsLibrary'))
+def eqlibMaven = providers.gradleProperty('eqlibMaven')
+        .orElse(providers.environmentVariable('EQLIB_MAVEN'))
 def offline = gradle.startParameter.offline
-
-def buildLibrary = tasks.register('buildEqlib', Exec) {
-    group = 'build'
-    description = 'Builds and publishes the universal library from its local checkout.'
-    def matrix = new File(eqlibDir, 'tools/build_matrix.py')
-    onlyIf('the library source checkout is available') { matrix.isFile() }
-
-    workingDir eqlibDir
-    commandLine 'python', matrix, 'publish'
-    if (offline) args '--offline'
-
-    inputs.files(fileTree(eqlibDir) {
-        include 'gradle.properties', 'LICENSE.txt', 'bootstrap/**', 'shared/**', 'tools/*.py'
-        include 'versions/*/*.gradle', 'versions/*/gradle.properties', 'versions/*/src/**'
-        include 'versions/*/gradlew*', 'versions/*/gradle/wrapper/*'
-    }).withPathSensitivity(PathSensitivity.RELATIVE)
-    outputs.dirs new File(eqlibDir, 'dist'), new File(eqlibDir, 'build/api'), new File(eqlibDir, 'maven')
-}
 
 def buildVersions = tasks.register('buildAllVersions', Exec) {
     group = 'build'
     description = 'Builds every Modern Decorations target using its own Gradle wrapper.'
-    dependsOn buildLibrary
 
     workingDir rootDir
     environment 'EQLIB_DIR', eqlibDir.absolutePath
+    if (eqlibMaven.isPresent()) {
+        environment 'EQLIB_MAVEN', uri(eqlibMaven.get()).toString()
+    }
     commandLine 'python', file('tools/verify-eqlib-matrix.py')
     if (offline) args '--offline'
 }
