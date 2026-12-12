@@ -26,13 +26,13 @@ Fixtures live under `src/testmod`, are packaged separately, and are never includ
 
 The server fixture checks registered furniture, shapes in every horizontal direction, precise placement NBT, inventory persistence, light toggles, bed sleep/wake in all four directions, held-item precise placement matching its preview plan, creative tab coverage, furniture footprints, and clean shutdown with a placement spanning chunk edges. The client fixture loads all block states and visible item models, the water particle mixin, and clock hand meshes.
 
-Version-specific Java is copied into this module so 1.19.2 API adaptations do not change newer versions. Shared textures, models, recipes, translations, clock geometry, and bed migration code remain shared. The backport uses the 1.19.2 creative tab and material APIs, legacy matrices and registries, pack format 9, and a 1.19.2 offset rendering mixin. Pottery uses stone sounds because decorated pot sounds do not exist in 1.19.2. Three curtain blocks also gain placement entities, and the pouf is included in the creative tab.
+Version-specific Java is copied into this module so 1.19.2 API adaptations do not change newer versions. The backport uses the shared textures, models, recipes, translations, and clock geometry. It uses the 1.19.2 creative tab and material APIs, legacy matrices and registries, pack format 9, and a 1.19.2 offset rendering mixin. Pottery uses stone sounds because decorated pot sounds do not exist in 1.19.2. Three curtain blocks also gain placement entities, and the pouf is included in the creative tab.
 
 The 1.19.2 lighting overrides avoid entity and chunk lookups from the lighting worker, including while saving and unloading.
 
 Validation on 2026-10-24:
 
-- `build` passed, including recipes, translations, clock geometry, and legacy bed migration checks.
+- `build` passed, including recipes, translations, and clock geometry.
 - Dedicated Forge server: 343 furniture blocks, 18 lights, 48 beds (sleep/wake in each horizontal direction), 130 containers, held-item precise placement, and cross-chunk placement shutdown passed.
 - Forge client: 15,384 block states, 341 creative items, water particle transformation, and four clock hands loaded successfully.
 - Release JAR metadata, pack format, mixin classes/refmap, and exclusion of test fixtures verified.

@@ -6,13 +6,20 @@ def manifest = new JsonSlurper().parse(rootProject.file('../../shared/gradle/sou
 def target = rootProject.projectDir.name
 // 26.3 returns a success flag from LivingEntity#setPosToBed instead of void.
 def bedPositionReturnsSuccess = project.minecraft_version.toString() in ['26.3', '26.4']
+def usesMixinRefmap = target in ['forge_1.19.2', 'fabric_1.20.1', 'forge_1.20.1']
 sourceSets.main.java.exclude(bedPositionReturnsSuccess
         ? '**/PlacedBedPositionMixin.java' : '**/PlacedBedPositionModernMixin.java')
 tasks.named('processResources') {
     inputs.property('bedPositionReturnsSuccess', bedPositionReturnsSuccess)
+    inputs.property('usesMixinRefmap', usesMixinRefmap)
     if (bedPositionReturnsSuccess) {
         filesMatching('mdm.mixins.json') {
             filter { line -> line.replace('"PlacedBedPositionMixin"', '"PlacedBedPositionModernMixin"') }
+        }
+    }
+    if (!usesMixinRefmap) {
+        filesMatching('mdm.mixins.json') {
+            filter { line -> line.contains('"refmap"') ? null : line }
         }
     }
 }
@@ -22,19 +29,8 @@ if (target.startsWith('fabric_') && project.minecraft_version.toString() != '26.
 // Clock block entities remain consumer-owned; only neutral utilities moved to eqlib.
 sourceSets.main.java.srcDir(rootProject.file('../../shared/code/common/clock'))
 if (target != 'forge_1.19.2') sourceSets.main.java.srcDir(rootProject.file('../../shared/code/common/furniture'))
-sourceSets.main.java.srcDir(rootProject.file('../../shared/code/common/migration'))
-tasks.named('processResources') {
-    inputs.property('bedMigrationRefmap', target in ['forge_1.19.2', 'fabric_1.20.1', 'forge_1.20.1'])
-}
 if (target == 'fabric_1.20.1') {
     loom.mixin.defaultRefmapName = 'mdm.refmap.json'
-}
-if (!(target in ['forge_1.19.2', 'fabric_1.20.1', 'forge_1.20.1'])) {
-    tasks.named('processResources') {
-        filesMatching('mdm.mixins.json') {
-            filter { line -> line.contains('"refmap"') ? null : line }
-        }
-    }
 }
 if (target != 'forge_1.19.2') sourceSets.main.java.srcDir(rootProject.file(project.minecraft_version.toString() in ['1.20.1', '1.21.1']
         ? '../../shared/code/compat/clock-legacy'
@@ -101,25 +97,6 @@ tasks.register('verifyClockHands', JavaExec) {
 }
 tasks.named('check') {
     dependsOn tasks.named('verifyClockHands')
-}
-
-def migrationTestClasses = layout.buildDirectory.dir('migration-test-classes')
-tasks.register('compileBedMigrationTests', JavaCompile) {
-    javaCompiler = javaToolchains.compilerFor(java.toolchain)
-    source rootProject.file('../../shared/tests/LegacyBedMigrationTest.java')
-    source rootProject.file('../../shared/code/common/migration/com/cookiecraftmods/mdm/migration/LegacyBedMigration.java')
-    classpath = sourceSets.main.compileClasspath
-    options.compilerArgs.add('-proc:none')
-    destinationDirectory = migrationTestClasses
-}
-tasks.register('verifyBedMigration', JavaExec) {
-    dependsOn tasks.named('compileBedMigrationTests')
-    classpath = files(migrationTestClasses) + sourceSets.main.runtimeClasspath
-    mainClass = 'LegacyBedMigrationTest'
-    javaLauncher = javaToolchains.launcherFor(java.toolchain)
-}
-tasks.named('check') {
-    dependsOn tasks.named('verifyBedMigration')
 }
 
 if (target.startsWith('fabric_')) {
