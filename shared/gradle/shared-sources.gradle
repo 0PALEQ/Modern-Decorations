@@ -5,7 +5,7 @@ apply from: rootProject.file('../../shared/gradle/dyed-bed-recipes.gradle')
 def manifest = new JsonSlurper().parse(rootProject.file('../../shared/gradle/source-groups.json'))
 def target = rootProject.projectDir.name
 // 26.3 returns a success flag from LivingEntity#setPosToBed instead of void.
-def bedPositionReturnsSuccess = project.minecraft_version.toString() in ['26.3', '26.4']
+def bedPositionReturnsSuccess = project.minecraft_version.toString() in ['26.3', '26.4', '26.4.1']
 def usesMixinRefmap = target in ['forge_1.19.2', 'fabric_1.20.1', 'forge_1.20.1']
 sourceSets.main.java.exclude(bedPositionReturnsSuccess
         ? '**/PlacedBedPositionMixin.java' : '**/PlacedBedPositionModernMixin.java')
@@ -23,7 +23,7 @@ tasks.named('processResources') {
         }
     }
 }
-if (target.startsWith('fabric_') && project.minecraft_version.toString() != '26.4') {
+if (target.startsWith('fabric_') && target != 'fabric_26.4.1') {
     sourceSets.main.java.srcDir(rootProject.file('../../shared/code/compat/clock-fabric'))
 }
 // Clock block entities remain consumer-owned; only neutral utilities moved to eqlib.

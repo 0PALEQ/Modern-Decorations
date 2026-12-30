@@ -47,7 +47,7 @@ neoForge {
 def modMetadata = [
         version: project.version,
         minecraft_version_range: project.minecraft_version_range,
-        neo_version: project.neo_version,
+        neo_version_range: project.neo_version_range,
         eqlib_version: project.eqlib_version
 ]
 processResources {

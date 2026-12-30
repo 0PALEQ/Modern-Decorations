@@ -27,7 +27,7 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": ">=${fabric_version}",
-    "minecraft": "${minecraft_version}",
+    "minecraft": ["26.4", "26.4.1"],
     "java": ">=25",
     "eqlib": ">=${eqlib_version} <2.0.0"
   }

@@ -50,7 +50,7 @@ def run(target):
     if target.name == 'forge_1.16.5':
         command.append('-PsmokeTest')
     else:
-        fixture = LIBRARY/'tests/universal-fabric-runtime.gradle' if target.name in ['fabric_26.2', 'fabric_26.3', 'fabric_26.4'] else ROOT/'shared/tests'/('placement-unload-runtime.gradle' if loader == 'fabric' else 'placement-unload-forge-runtime.gradle')
+        fixture = LIBRARY/'tests/universal-fabric-runtime.gradle' if target.name in ['fabric_26.2', 'fabric_26.3', 'fabric_26.4.1'] else ROOT/'shared/tests'/('placement-unload-runtime.gradle' if loader == 'fabric' else 'placement-unload-forge-runtime.gradle')
         command.extend(['-I', str(fixture)])
     command.extend([':runServer', '--no-configuration-cache', '--console=plain'])
     if args.offline:
